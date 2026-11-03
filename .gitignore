@@ -1,0 +1,36 @@
+# Secrets - NEVER commit
+.env
+*.key
+secrets/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Raw probe outputs (commit only summaries in probes/results/)
+probes/results/raw/
+probes/results/**/*.jsonl
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Office lock files
+~$*
+
+# LaTeX build files (if using LaTeX)
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.out
+*.toc

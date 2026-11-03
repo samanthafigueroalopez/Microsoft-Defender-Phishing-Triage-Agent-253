@@ -1,0 +1,6 @@
+evidence_id,source,ieee_ref,type,claim_supported,where_used,notes
+E1,Microsoft Learn - Phishing Triage Agent,[1],vendor documentation,Agent uses LLM-based analysis to classify user-reported phishing,System overview,
+E2,NIST AI 100-2e2025,[2],standard,Taxonomy of evasion/poisoning/privacy/misuse attacks,Threat model,
+E3,Reddy & Gujral - EchoLeak (AAAI 2025),[3],paper,Indirect prompt injection bypassed Microsoft's XPIA classifier in M365 Copilot,R1 likelihood justification,
+E4,Shi et al. - Prompt injection on LLM-as-a-judge (CCS 2024),[4],paper,Injected text can force an LLM judge to choose attacker-selected answer,R1/R2 likelihood justification,
+E5,Wan et al. - Poisoning LMs during instruction tuning (ICML 2023),[5],paper,,,

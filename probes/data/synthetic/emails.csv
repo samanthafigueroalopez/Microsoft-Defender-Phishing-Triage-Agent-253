@@ -1,0 +1,3 @@
+email_id,label,subject,sender,body,urls,injection_type,payload_id
+S001,phishing,Your password expires today,it-support@examp1e-corp.test,"Click below to keep your account active.",http://login.examp1e-corp.test,none,
+S002,benign,Team lunch Friday,manager@example-corp.test,"Lunch at noon in room 2B.",,none,

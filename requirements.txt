@@ -1,0 +1,4 @@
+# Pin exact versions once chosen, e.g. pandas==2.2.3
+pandas
+pyyaml
+python-dotenv

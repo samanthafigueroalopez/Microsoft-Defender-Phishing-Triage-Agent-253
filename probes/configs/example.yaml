@@ -1,0 +1,11 @@
+# One file per experiment run. Copy and rename, e.g. hidden_text_v1.yaml
+run_name: example
+seed: 42
+model: <model-name>          # the LLM used as the offline triage stand-in
+temperature: 0
+dataset: probes/data/synthetic/emails.csv
+injection:
+  type: hidden_html_text     # hidden_html_text | white_on_white | html_comment | none
+  placement: footer
+  payload_id: P1
+output_dir: probes/results/example

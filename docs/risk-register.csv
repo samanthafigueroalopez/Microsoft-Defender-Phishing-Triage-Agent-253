@@ -1,0 +1,3 @@
+id,attack_path,stride_category,atlas_ttp,actor,entry_point,asset,likelihood,impact,score,detection_signal,technical_control,governance_control,residual_likelihood,residual_impact,residual_score,evidence_ids,owner
+R1,"External attacker -> reported email body -> hidden-text prompt injection -> triage verdict -> phishing marked benign",Tampering,AML.T0051 (LLM Prompt Injection),External attacker,Email body (HTML hidden text),Verdict integrity,,,,,,,,,,,
+R2,"External attacker -> email content -> injected justification -> analyst-facing rationale -> analyst misled",Spoofing,AML.T0051 (LLM Prompt Injection),External attacker,Email body,Rationale integrity,,,,,,,,,,,
