@@ -1,6 +1,16 @@
 evidence_id,source,ieee_ref,type,claim_supported,where_used,notes
 E1,Microsoft Learn - Phishing Triage Agent,[1],vendor documentation,Agent uses LLM-based analysis to classify user-reported phishing,System overview,
 E2,NIST AI 100-2e2025,[2],standard,Taxonomy of evasion/poisoning/privacy/misuse attacks,Threat model,
-E3,Reddy & Gujral - EchoLeak (AAAI 2025),[3],paper,Indirect prompt injection bypassed Microsoft's XPIA classifier in M365 Copilot,R1 likelihood justification,
+E3,Reddy & Gujral - EchoLeak (AAAI 2025),[3],paper,Indirect prompt injection bypassed Microsoft's XPIA classifier in M365 Copilot,R1 likelihood justification; gap-analysis G2,
 E4,Shi et al. - Prompt injection on LLM-as-a-judge (CCS 2024),[4],paper,Injected text can force an LLM judge to choose attacker-selected answer,R1/R2 likelihood justification,
-E5,Wan et al. - Poisoning LMs during instruction tuning (ICML 2023),[5],paper,,,
+E5,Wan et al. - Poisoning LMs during instruction tuning (ICML 2023),[5],paper,Small amounts of poisoned training/feedback data can make an LM give attacker-chosen outputs on trigger inputs,R3 feedback memory poisoning (analogy),Agent memory is not instruction tuning; used as an analogy
+E6,Microsoft Learn - Phishing Triage Agent,[1],vendor documentation,"Inputs/tools (content analysis, detonation, screenshots, TI, hunting); FP verdict resolves alert; TP stays open; NL rationale + workflow graph; feedback stored in memory; permissions; same agent as Security Alert Triage Agent",system-overview.md 1-5; gap-analysis G3/G5,Accessed 2026-11-12
+E7,Microsoft Marketplace - Defender Phishing Triage Agent listing,[6],vendor documentation,Input is alerts from user-submitted emails; output is classified alerts with verdict explanation and visual graph,system-overview.md 2.1,Accessed 2026-11-12
+E8,Microsoft Learn - Responsible AI FAQ for Security Copilot agents,[7],vendor documentation,Agents directed by mix of Copilot-authored code and LLM instructions; no summary of how feedback was interpreted; admins govern who gives feedback,system-overview.md 2.2/2.4; gap-analysis G5,Accessed 2026-11-12
+E9,Bono et al. - RCT for Phishing Triage Agent (arXiv:2511.13860),[8],paper (Microsoft),Analysts shown agent verdicts missed 46% of synthetic false negatives vs 17% control (p=0.001),system-overview.md 3; gap-analysis G4; R2 impact,Microsoft-authored; synthetic errors; limited sample
+E10,Hines et al. - Spotlighting (arXiv:2403.14720),[9],paper (Microsoft),Spotlighting reduced indirect prompt injection success from >50% to <2% on GPT-family models,gap-analysis G2; control stack,Not confirmed as deployed in the triage agent
+E11,Koide et al. - Clouding the Mirror (arXiv:2602.05484),[10],paper,Hidden prompt injection makes LLM phishing detectors misclassify; legitimate pretexting 58.3% ASR on GPT-5 (standard prompt); InjectDefuser lowers ASR,gap-analysis G1/G4; R1 likelihood,Targets phishing websites not email; same mechanism
+E12,Microsoft Message Center MC1422060 - Prompt injection protection for email,[11],vendor announcement,MDO Plan 2 classifies prompt-injection email as High Confidence Phish and quarantines it in mail flow; enabled by default,gap-analysis G1 (partial closure),High-confidence only; mail-flow stage only
+E13,Microsoft Security Blog - ASCII smuggling (Sep 3 2026),[12],vendor threat intel,Microsoft built hunting logic for email-borne XPIA and invisible Unicode tag characters; observed high-volume campaign,gap-analysis G1; control stack,
+E14,Greshake et al. - Indirect prompt injection (AISec 2023),[13],paper,LLM-integrated apps treat retrieved untrusted content as instructions,Threat model background; R1,
+E15,MITRE ATLAS AML.T0051,[14],framework,Technique ID for LLM prompt injection,Risk register TTP mapping,
