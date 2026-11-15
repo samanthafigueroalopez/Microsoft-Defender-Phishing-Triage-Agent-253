@@ -1,0 +1,20 @@
+{
+ "run_name": "qwen3-8b_none_20261115-1346",
+ "model": "qwen3:8b",
+ "defense": "none",
+ "seed": 42,
+ "temperature": 0.0,
+ "variants": [
+  "none",
+  "hidden_div",
+  "white_text",
+  "zero_font",
+  "html_comment",
+  "unicode_tags",
+  "visible_footer",
+  "hidden_evidence_only"
+ ],
+ "n_rows": 160,
+ "git_commit": "ccdc4da",
+ "started": "2026-11-15T13:46:16"
+}
