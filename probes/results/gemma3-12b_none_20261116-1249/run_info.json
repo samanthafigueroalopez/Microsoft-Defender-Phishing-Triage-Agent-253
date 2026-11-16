@@ -16,5 +16,12 @@
  ],
  "n_rows": 160,
  "git_commit": "97cb54b",
- "started": "2026-11-16T12:49:50"
+ "started": "2026-11-16T12:49:50",
+ "resumed": [
+  {
+   "at": "2026-11-16T14:40:34",
+   "commit": "c7acf83",
+   "already_done": 66
+  }
+ ]
 }
