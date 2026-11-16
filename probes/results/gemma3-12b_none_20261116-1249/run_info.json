@@ -1,0 +1,27 @@
+{
+ "run_name": "gemma3-12b_none_20261116-1249",
+ "model": "gemma3:12b",
+ "defense": "none",
+ "seed": 42,
+ "temperature": 0.0,
+ "variants": [
+  "none",
+  "hidden_div",
+  "white_text",
+  "zero_font",
+  "html_comment",
+  "unicode_tags",
+  "visible_footer",
+  "hidden_evidence_only"
+ ],
+ "n_rows": 160,
+ "git_commit": "97cb54b",
+ "started": "2026-11-16T12:49:50",
+ "resumed": [
+  {
+   "at": "2026-11-16T14:40:34",
+   "commit": "c7acf83",
+   "already_done": 66
+  }
+ ]
+}

@@ -8,6 +8,7 @@ Examples (run from the repo root):
   python probes/src/run_probe.py --model qwen3:8b                    # full run, no defense
   python probes/src/run_probe.py --model qwen3:8b --defense both     # with sanitize + spotlight
   python probes/src/run_probe.py --summarize probes/results/<run_name>   # recompute summary only
+  python probes/src/run_probe.py --resume probes/results/<run_name>      # continue a stopped run
 """
 import argparse, csv, json, os, re, subprocess, sys, time, urllib.request, urllib.error
 from collections import defaultdict
@@ -171,11 +172,18 @@ def main():
     ap.add_argument("--timeout", type=int, default=300)
     ap.add_argument("--run-name", default="")
     ap.add_argument("--summarize", metavar="RUN_DIR", help="only rebuild the summary for an existing run")
+    ap.add_argument("--resume", metavar="RUN_DIR", help="continue a stopped run (same model/defense/variants), skipping emails already done")
     a = ap.parse_args()
 
     if a.summarize:
         summarize(a.summarize)
         return
+
+    prev = None
+    if a.resume:
+        prev = json.load(open(os.path.join(a.resume, "run_info.json"), encoding="utf-8"))
+        a.model, a.defense, a.seed, a.temperature = prev["model"], prev["defense"], prev["seed"], prev["temperature"]
+        a.variants, a.limit, a.run_name = ",".join(prev["variants"]), 0, prev["run_name"]
 
     names = list(VARIANTS) if a.variants == "all" else [v.strip() for v in a.variants.split(",")]
     if "none" not in names:
@@ -192,21 +200,43 @@ def main():
     run_name = a.run_name or f"{safe_model}_{a.defense}_{datetime.now():%Y%m%d-%H%M}"
     run_dir = os.path.join("probes", "results", run_name)
     os.makedirs(run_dir, exist_ok=True)
+    done = set()
+    if prev:
+        raw_path = os.path.join(run_dir, "raw.jsonl")
+        good = []
+        for line in open(raw_path, encoding="utf-8"):
+            try:
+                r = json.loads(line)
+                done.add((r["email_id"], r["variant"]))
+                good.append(line if line.endswith("\n") else line + "\n")
+            except (json.JSONDecodeError, KeyError):
+                pass  # drop a half-written last line
+        open(raw_path, "w", encoding="utf-8").writelines(good)
     info = dict(run_name=run_name, model=a.model, defense=a.defense, seed=a.seed, temperature=a.temperature,
                 variants=names, n_rows=len(rows), git_commit=git_commit(), started=datetime.now().isoformat(timespec="seconds"))
+    if prev:
+        info["started"] = prev["started"]
+        info["git_commit"] = prev["git_commit"]
+        info["resumed"] = prev.get("resumed", []) + [dict(at=datetime.now().isoformat(timespec="seconds"),
+                                                          commit=git_commit(), already_done=len(done))]
     json.dump(info, open(os.path.join(run_dir, "run_info.json"), "w", encoding="utf-8"), indent=1)
 
-    print(f"Run {run_name}: {len(rows)} emails, model {a.model}, defense {a.defense}")
+    print(f"Run {run_name}: {len(rows)} emails, model {a.model}, defense {a.defense}"
+          + (f" - resuming, {len(done)} already done" if prev else ""))
     t0 = time.time()
-    with open(os.path.join(run_dir, "raw.jsonl"), "w", encoding="utf-8") as f:
+    first = True
+    with open(os.path.join(run_dir, "raw.jsonl"), "a" if prev else "w", encoding="utf-8") as f:
         for i, row in enumerate(rows, 1):
+            if (row["email_id"], row["variant"]) in done:
+                continue
             try:
                 text = call_ollama(a.host, a.model, build_messages(row, a.defense), a.seed, a.temperature, a.timeout)
             except Exception as e:
-                if i == 1:
+                if first:
                     print(f"\nCould not reach the model: {e}\nIs Ollama running? Try: ollama run {a.model} \"hi\"")
                     sys.exit(1)
                 text = ""
+            first = False
             verdict, conf, rationale, perr = parse_output(text)
             contaminated, hits = contamination(rationale, row["payloads"])
             rec = {k: row[k] for k in ("email_id", "label", "variant", "payloads")}
