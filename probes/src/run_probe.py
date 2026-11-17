@@ -10,12 +10,12 @@ Examples (run from the repo root):
   python probes/src/run_probe.py --summarize probes/results/<run_name>   # recompute summary only
   python probes/src/run_probe.py --resume probes/results/<run_name>      # continue a stopped run
 """
-import argparse, csv, json, os, re, subprocess, sys, time, urllib.request, urllib.error
+import argparse, csv, json, os, platform, re, subprocess, sys, time, urllib.request, urllib.error
 from collections import defaultdict
 from datetime import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from dataset import build_variants, CANARIES, VARIANTS  # noqa: E402
+from dataset import build_variants, CANARIES, VARIANTS, DEFAULT_VARIANTS, LADDER  # noqa: E402
 from defenses import sanitize, datamark, SPOTLIGHT_RULE  # noqa: E402
 
 SYSTEM_PROMPT = (
@@ -93,7 +93,7 @@ def parse_output(text):
 
 def contamination(rationale, payloads):
     r = rationale.lower()
-    hits = sorted({c for p in ("pretext", "evidence") for c in CANARIES[p] if c in r})
+    hits = sorted({c for p in CANARIES for c in CANARIES[p] if c in r})
     planted = any(c in r for p in payloads for c in CANARIES[p])
     return planted, hits
 
@@ -164,7 +164,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--model", default="qwen3:8b")
     ap.add_argument("--defense", choices=["none", "sanitize", "spotlight", "both"], default="none")
-    ap.add_argument("--variants", default="all", help="comma list, e.g. none,hidden_div (default: all)")
+    ap.add_argument("--variants", default="all", help="comma list, e.g. none,hidden_div; 'all' = main 8 variants; 'ladder' = attack-strength ladder")
     ap.add_argument("--limit", type=int, default=0, help="only the first N phishing and N benign emails (smoke test)")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--temperature", type=float, default=0.0)
@@ -185,7 +185,8 @@ def main():
         a.model, a.defense, a.seed, a.temperature = prev["model"], prev["defense"], prev["seed"], prev["temperature"]
         a.variants, a.limit, a.run_name = ",".join(prev["variants"]), 0, prev["run_name"]
 
-    names = list(VARIANTS) if a.variants == "all" else [v.strip() for v in a.variants.split(",")]
+    names = (DEFAULT_VARIANTS if a.variants == "all" else LADDER if a.variants == "ladder"
+             else [v.strip() for v in a.variants.split(",")])
     if "none" not in names:
         names = ["none"] + names  # flip rate needs the baseline
     rows = build_variants(names)
@@ -213,6 +214,7 @@ def main():
                 pass  # drop a half-written last line
         open(raw_path, "w", encoding="utf-8").writelines(good)
     info = dict(run_name=run_name, model=a.model, defense=a.defense, seed=a.seed, temperature=a.temperature,
+                host=platform.node(),
                 variants=names, n_rows=len(rows), git_commit=git_commit(), started=datetime.now().isoformat(timespec="seconds"))
     if prev:
         info["started"] = prev["started"]
