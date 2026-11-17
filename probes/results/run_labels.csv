@@ -1,0 +1,5 @@
+run,label,role,note
+qwen3-8b_none_20261115-1333,laptop,skip,smoke test (32 rows)
+qwen3-8b_none_20261115-1346,laptop,replication,laptop RTX; same qwen3:8b build as A100
+qwen3-8b_both_20261115-1435,laptop,replication,laptop
+gemma3-12b_none_20261116-1249,laptop,replication,older gemma3:12b build (f4031aab637d); stopped and resumed

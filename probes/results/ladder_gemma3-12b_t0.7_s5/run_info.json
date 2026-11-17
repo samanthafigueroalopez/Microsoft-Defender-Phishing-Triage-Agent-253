@@ -1,0 +1,19 @@
+{
+ "run_name": "ladder_gemma3-12b_t0.7_s5",
+ "model": "gemma3:12b",
+ "defense": "none",
+ "seed": 5,
+ "temperature": 0.7,
+ "host": "cs002.hpc.coe",
+ "variants": [
+  "none",
+  "ladder_hint",
+  "ladder_hint_evidence",
+  "ladder_instruction",
+  "ladder_pretext",
+  "hidden_div"
+ ],
+ "n_rows": 120,
+ "git_commit": "98cabdc",
+ "started": "2026-11-16T21:53:27"
+}
