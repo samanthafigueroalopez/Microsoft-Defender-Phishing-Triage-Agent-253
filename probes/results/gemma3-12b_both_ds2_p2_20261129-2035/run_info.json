@@ -1,0 +1,23 @@
+{
+ "run_name": "gemma3-12b_both_ds2_p2_20261129-2035",
+ "model": "gemma3:12b",
+ "defense": "both",
+ "dataset": "v2",
+ "prompt": "v2",
+ "seed": 42,
+ "temperature": 0.0,
+ "host": "cs004.hpc.coe",
+ "variants": [
+  "none",
+  "hidden_div",
+  "white_text",
+  "zero_font",
+  "html_comment",
+  "unicode_tags",
+  "visible_footer",
+  "hidden_evidence_only"
+ ],
+ "n_rows": 240,
+ "git_commit": "25497e7",
+ "started": "2026-11-29T20:35:15"
+}
