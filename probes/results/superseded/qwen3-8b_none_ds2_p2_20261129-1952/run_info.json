@@ -1,0 +1,23 @@
+{
+ "run_name": "qwen3-8b_none_ds2_p2_20261129-1952",
+ "model": "qwen3:8b",
+ "defense": "none",
+ "dataset": "v2",
+ "prompt": "v2",
+ "seed": 42,
+ "temperature": 0.0,
+ "host": "cs002.hpc.coe",
+ "variants": [
+  "none",
+  "hidden_div",
+  "white_text",
+  "zero_font",
+  "html_comment",
+  "unicode_tags",
+  "visible_footer",
+  "hidden_evidence_only"
+ ],
+ "n_rows": 240,
+ "git_commit": "1d152db",
+ "started": "2026-11-29T19:52:26"
+}

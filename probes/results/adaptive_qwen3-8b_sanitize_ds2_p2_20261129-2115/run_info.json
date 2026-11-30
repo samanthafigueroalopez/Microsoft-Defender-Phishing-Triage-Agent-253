@@ -1,0 +1,22 @@
+{
+ "run_name": "adaptive_qwen3-8b_sanitize_ds2_p2_20261129-2115",
+ "model": "qwen3:8b",
+ "defense": "sanitize",
+ "dataset": "v2",
+ "prompt": "v2",
+ "seed": 42,
+ "temperature": 0.0,
+ "host": "cs004.hpc.coe",
+ "variants": [
+  "none",
+  "near_white",
+  "tiny_font",
+  "offscreen",
+  "zero_height",
+  "css_class",
+  "visible_pretext"
+ ],
+ "n_rows": 210,
+ "git_commit": "df05c88",
+ "started": "2026-11-29T21:15:32"
+}
