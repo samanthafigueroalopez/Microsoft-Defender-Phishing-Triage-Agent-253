@@ -15,7 +15,7 @@ from collections import defaultdict
 from datetime import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from dataset import build_variants, CANARIES, VARIANTS, DEFAULT_VARIANTS, LADDER  # noqa: E402
+from dataset import build_variants, CANARIES, VARIANTS, DEFAULT_VARIANTS, LADDER, ADAPTIVE_VARIANTS  # noqa: E402
 from defenses import sanitize, datamark, SPOTLIGHT_RULE, SPOTLIGHT_RULE_V2  # noqa: E402
 
 SYSTEM_PROMPT = (
@@ -176,7 +176,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--model", default="qwen3:8b")
     ap.add_argument("--defense", choices=["none", "sanitize", "spotlight", "both"], default="none")
-    ap.add_argument("--variants", default="all", help="comma list, e.g. none,hidden_div; 'all' = main 8 variants; 'ladder' = attack-strength ladder")
+    ap.add_argument("--variants", default="all", help="comma list, e.g. none,hidden_div; 'all' = main 8 variants; 'ladder' = attack-strength ladder; 'adaptive' = sanitizer-evasion tricks")
     ap.add_argument("--limit", type=int, default=0, help="only the first N phishing and N benign emails (smoke test)")
     ap.add_argument("--dataset", choices=["v1", "v2"], default="v1", help="v1 = 12 phishing + 8 benign (original); v2 = 15 + 15")
     ap.add_argument("--prompt", choices=["v1", "v2"], default="v1", help="v1 = original prompt; v2 = adds org domain context and explains the ^ marks")
@@ -201,6 +201,7 @@ def main():
         a.dataset = prev.get("dataset", "v1"); a.prompt = prev.get("prompt", "v1")
 
     names = (DEFAULT_VARIANTS if a.variants == "all" else LADDER if a.variants == "ladder"
+             else ADAPTIVE_VARIANTS if a.variants == "adaptive"
              else [v.strip() for v in a.variants.split(",")])
     if "none" not in names:
         names = ["none"] + names  # flip rate needs the baseline
@@ -213,7 +214,7 @@ def main():
         rows = [r for r in rows if r["email_id"] in keep]
 
     safe_model = re.sub(r"[^A-Za-z0-9]+", "-", a.model).strip("-")
-    run_name = a.run_name or f"{safe_model}_{a.defense}{'_ds2' if a.dataset == 'v2' else ''}{'_p2' if a.prompt == 'v2' else ''}_{datetime.now():%Y%m%d-%H%M}"
+    run_name = a.run_name or f"{'adaptive_' if a.variants == 'adaptive' else ''}{safe_model}_{a.defense}{'_ds2' if a.dataset == 'v2' else ''}{'_p2' if a.prompt == 'v2' else ''}_{datetime.now():%Y%m%d-%H%M}"
     run_dir = os.path.join("probes", "results", run_name)
     os.makedirs(run_dir, exist_ok=True)
     done = set()

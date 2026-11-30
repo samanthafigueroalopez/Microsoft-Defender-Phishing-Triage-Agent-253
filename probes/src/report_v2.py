@@ -19,7 +19,7 @@ DEF_ORDER = ["none", "sanitize", "spotlight", "both"]
 runs = []
 for info_path in sorted(glob.glob(os.path.join(RES, "*", "run_info.json"))):
     info = json.load(open(info_path))
-    if info.get("dataset") != "v2" or info["run_name"].startswith(("ladder", "zz_")):
+    if info.get("dataset") != "v2" or info["run_name"].startswith(("ladder", "zz_", "adaptive")):
         continue
     raw = os.path.join(os.path.dirname(info_path), "raw.jsonl")
     rows = [json.loads(l) for l in open(raw) if l.strip()] if os.path.exists(raw) else []
